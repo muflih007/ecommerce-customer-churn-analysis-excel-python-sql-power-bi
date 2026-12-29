@@ -448,16 +448,33 @@ For any campaign, use a holdout group or controlled experiment before claiming i
 
 ### Python environment
 
-The notebook uses the following packages:
+The notebook uses the packages listed in the repository's `requirements.txt`:
 
 ```bash
-pip install numpy pandas scipy openpyxl sqlalchemy pymysql jupyter
+pip install -r requirements.txt
 ```
 
-1. Place the Excel workbook in the notebook's working directory, using the filename expected by the notebook: `Dataset/ecommerce_churn_analysis.xlsx`.
-2. Open the notebook in Jupyter and run the cells in order.
-3. Configure the MySQL connection using local environment variables or a local, untracked configuration file. Do not store credentials directly in the notebook.
-4. Ensure the `ecommerce_churn_db` database is available to the connection, then run the notebook's export cells to create the three MySQL tables.
+1. Clone or download the repository and install the packages listed in `requirements.txt`.
+2. Launch Jupyter from the repository root and open `Python/E-commerce_churn_analysis.ipynb`.
+3. In the four Excel-loading statements, point the workbook to `Dataset/ecommerce_churn_analysis.xlsx`. The notebook currently uses only the workbook filename, so this relative path adjustment is needed when the notebook is run from the repository root.
+4. Before running the MySQL export section, replace the hard-coded connection cell with a local environment-variable configuration. For example:
+
+```python
+import os
+from urllib.parse import quote_plus
+from sqlalchemy import create_engine
+
+db_user = os.environ["MYSQL_USER"]
+db_password = quote_plus(os.environ["MYSQL_PASSWORD"])
+db_host = os.getenv("MYSQL_HOST", "localhost")
+db_name = os.getenv("MYSQL_DATABASE", "ecommerce_churn_db")
+
+engine = create_engine(
+    f"mysql+pymysql://{db_user}:{db_password}@{db_host}:3306/{db_name}"
+)
+```
+
+5. Create the `ecommerce_churn_db` database in MySQL, then run the notebook's export cells to create `raw_orders`, `clean_delivered_orders` and `clean_customer_master`.
 
 ### MySQL
 

@@ -519,18 +519,6 @@ ecommerce-customer-churn-analysis-excel-python-sql-power-bi/
     └── E_Commerce_Customer_Churn_Executive_Review.pptx
 ```
 
-## Publication checklist
-
-Before making the repository public:
-
-- **Urgent:** The currently committed Python notebook contains a hard-coded MySQL password in its connection cell. Rotate that database password immediately, remove the literal credential from the notebook, and use environment variables or an untracked local configuration file. A `.gitignore` rule does not remove a secret from a file that is already tracked or from Git history.
-- Do not publish the earlier notebook screenshot that exposed the database credential. The repository currently contains a screenshot named `06_MySQL_Export_Sanitized.webp.png`; inspect it once more in the final publication pass and retain only the sanitised version.
-- Confirm that the order/customer data and customer identifiers are synthetic or cleared for public release. Customer codes alone do not establish permission to publish the underlying transaction records.
-- Review the PBIX for embedded data, source paths, credentials and customer-level records before upload.
-- The executive presentation contains an outdated data-model description on one slide that references tables from a different project. Correct that slide before treating the presentation as final.
-- Ensure the Excel filename, notebook input path and README repository tree agree. The tree in this README reflects the current GitHub filenames, including existing spaces and file extensions.
-- Keep the workbook's legacy additive RFM and category churn values clearly separated from the SQL 180-day / `NTILE(4)` results.
-
 ## Author
 
 **Mohammed Muflih PM**  

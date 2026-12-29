@@ -1,0 +1,13 @@
+# Python libraries imported or required by the project notebook
+numpy
+pandas
+scipy
+openpyxl
+SQLAlchemy
+PyMySQL
+
+# Notebook environment
+jupyter
+ipykernel
+
+# Note: MySQL Server 8+ is a separate installation and is not a pip package.
